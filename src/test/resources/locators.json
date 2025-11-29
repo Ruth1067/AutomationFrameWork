@@ -1,0 +1,8 @@
+{
+  "login.username": "id=userName",
+  "login.password": "id=password",
+  "login.button":   "id=login",
+
+  "search.input": "css=#searchBox",
+  "search.submit": "xpath=//button[text()='Search']",
+}

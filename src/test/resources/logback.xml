@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ===== Console Appender ===== -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== Rolling File for General Automation Logs ===== -->
+    <appender name="AUTOMATION_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/automation.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- new file every day -->
+            <fileNamePattern>logs/automation.%d{yyyy-MM-dd}.log</fileNamePattern>
+
+            <!-- keep logs 7 days -->
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== Rolling File for Test Execution Logs Only ===== -->
+    <appender name="TESTS_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/tests.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/tests.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{testName}] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ===== Reduce Noise from WebDriverManager ===== -->
+    <logger name="io.github.bonigarcia.wdm" level="WARN"/>
+
+    <!-- ===== Reduce Selenium Logs Noise ===== -->
+    <logger name="org.openqa.selenium" level="WARN"/>
+
+    <!-- ===== Tests logger (INFO) ===== -->
+    <logger name="com.verisoft.tests" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="TESTS_FILE"/>
+    </logger>
+
+    <!-- ===== Framework logger (DEBUG) ===== -->
+    <logger name="com.verisoft.framework" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="AUTOMATION_FILE"/>
+    </logger>
+
+    <!-- ===== Root logger (INFO) ===== -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="AUTOMATION_FILE"/>
+    </root>
+
+</configuration>
